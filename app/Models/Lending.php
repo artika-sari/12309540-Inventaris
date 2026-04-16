@@ -16,6 +16,12 @@ class Lending extends Model
         'returned_at'
     ];
 
+    protected $casts = [
+        'returned_at' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
     public function item()
     {
         return $this->belongsTo(Item::class, 'item_id');

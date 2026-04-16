@@ -26,7 +26,7 @@
                                 <option selected disabled>Select Items</option>
                                 @foreach($available_items as $item)
                                     <option value="{{ $item->id }}">
-                                        {{ $item->nama }} (Stok: {{ $item->total }})
+                                        {{ $item->nama }} (Stok: {{ $item->total - $item->repair }})
                                     </option>
                                 @endforeach
                             </select>

@@ -48,12 +48,12 @@
                             <td class="text-muted">{{ $lending->total }}</td>
                             <td class="text-muted">{{ $lending->name }}</td>
                             <td class="text-muted">{{ $lending->notes }}</td>
-                            <td class="text-muted small">{{ \Carbon\Carbon::parse($lending->date)->format('d F, Y') }}</td>
+                            <td class="text-muted small">{{ $lending->created_at->timezone('Asia/Jakarta')->format('d F, Y H:i') }}</td>
                             <td>
                                 @if ($lending->returned_at)
                                     <span class="badge rounded-1 px-2 py-1 fw-normal"
                                         style="background-color: #e9ecef; color: #6c757d; border: 1px solid #dee2e6;">
-                                        {{ \Carbon\Carbon::parse($lending->returned_at)->format('d F, Y') }}
+                                        {{ $lending->returned_at->timezone('Asia/Jakarta')->format('d F, Y H:i') }}
                                     </span>
                                 @else
                                     <span class="badge rounded-1 px-2 py-1 fw-normal"

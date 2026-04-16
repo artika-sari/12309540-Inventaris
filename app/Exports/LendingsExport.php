@@ -43,20 +43,15 @@ public function map($lending): array
 {
     $this->rowNumber++;
 
-    // 1. TANGGAL PINJAM:
-    // Kita kasih tahu Carbon: "Waktu di DB itu UTC, tolong tampilin sebagai Asia/Jakarta"
-    $tglPinjam = \Carbon\Carbon::createFromFormat('Y-m-d H:i:s', $lending->created_at, 'UTC')
-        ->setTimezone('Asia/Jakarta')
-        ->format('d M Y H:i:s');
+    // Mengambil created_at, pindah ke WIB
+    $tglPinjam = $lending->created_at
+        ? $lending->created_at->setTimezone('Asia/Jakarta')->format('d M Y H:i:s')
+        : '-';
 
-    // 2. TANGGAL KEMBALI:
+    // Karena sudah di-cast di model, returned_at sekarang adalah objek Carbon
     if ($lending->returned_at) {
-        // Sama kayak di atas, paksa konversi dari UTC ke Jakarta
-        $tglKembali = \Carbon\Carbon::createFromFormat('Y-m-d H:i:s', $lending->returned_at, 'UTC')
-            ->setTimezone('Asia/Jakarta')
-            ->format('d M Y H:i:s');
+        $tglKembali = $lending->returned_at->setTimezone('Asia/Jakarta')->format('d M Y H:i:s');
     } else {
-        // Kalau belum balik, ambil jam sekarang (WIB)
         $tglKembali = 'Belum Kembali';
     }
 
@@ -71,8 +66,6 @@ public function map($lending): array
         $lending->user->nama ?? 'system',
     ];
 }
-
-
 
 
 public function styles(Worksheet $sheet)

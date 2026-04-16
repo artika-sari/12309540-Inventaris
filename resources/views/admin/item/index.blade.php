@@ -29,6 +29,7 @@
                         <th class="text-center">Nama</th>
                         <th class="text-center">Total Items</th>
                         <th class="text-center">Repair</th>
+                        <th class="text-center">Available</th>
                         <th class="text-center">Lending</th>
                         <th class="text-center">Action</th>
                     </tr>
@@ -43,7 +44,7 @@
                             <td class="text-center text-warning fw-bold">
                                 {{ $item->repair }}
                             </td>
-
+                            <td class="text-center">{{ $item->total - $item->repair }}</td>
                             <td class="text-center text-info fw-bold">
                                 <a href="{{ route('items.lendings', $item->id) }}" class="text-decoration-none">
                                     {{ $item->lending }}
